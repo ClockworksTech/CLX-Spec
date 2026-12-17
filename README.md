@@ -251,7 +251,41 @@ Rules for senders and receivers:
 - **Optional on the wire.** Senders that predate this field omit it; receivers
   must treat a missing `Tx` as "unknown age", not as zero.
 
+### Project Request (`Type = "project_request"`) - Optional
+
+If your application holds or is able to load a Clockworks compatible project file.
+This is how you request a project from all compatible clients, recommended to send broadcast over the network, or unicast to each discovered client.
+
+No inner payload
+
+
+
+### Project Offer (`Type = "project_offer"`) - Optional
+
+If your application holds or is able to load a Clockworks compatible project file.
+This is how you offer a project prior to it being selected and transferred.
+
+| Key    | Type    | Description                                   |
+|--------|---------|-----------------------------------------------|
+| `ProjectName` | `string`   | UTF-8 compatible text string of project name  |
+
+This should only be transmitted on request of another packet type listed below.
+
+
+### Project Payload (`Type = "project"`) - Optional
+
+If your application holds or is able to load a Clockworks compatible project file.
+This is transmitted in the form of a fragmented ODS table via the packet fragmenting described in the outer payload.
+
+| Key    | Type    | Description                                   |
+|--------|---------|-----------------------------------------------|
+| `ProjectName` | `string`   | UTF-8 compatible text string of project name  |
+| `Data` | `binary` | Array of cue maps (see below), any order      |
+
+This should only be transmitted on request of another packet type listed below.
+
 ---
+
 
 ## Waveform Request (`0x03`)
 
@@ -262,6 +296,7 @@ This is a special form of micro-packet used by clients that support retransmissi
 ```
 
 Receiving a request triggers transmission of the currently loaded waveform for that deck on the source. Unlike the state-sync packets on port `3650`, CLX Senders listen for waveform requests on port `7000` specifically.
+
 
 
 ## Behavioral Notes
